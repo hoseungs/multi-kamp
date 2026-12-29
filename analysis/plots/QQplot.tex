@@ -1,0 +1,38 @@
+% Build from this directory with pdfLaTeX and copy QQplot.pdf into figures/.
+% Keep every plotted observation, band and diagonal from the archived PNG.
+% The 2610 by 900 unmodified PNG uses 72 image pixels per inch. The original
+% plotting windows span 707 pixels in x (0 to 20) and 396.5 in y (0 to 25).
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage{graphicx,helvet,amsmath}
+\definecolor{ink}{HTML}{172330}
+\definecolor{axis}{HTML}{374956}
+\newcommand{\tickfont}{\sffamily\fontsize{9.6}{11}\selectfont}
+\newcommand{\axisfont}{\sffamily\fontsize{11}{12.5}\selectfont}
+\newcommand{\titlefont}{\sffamily\fontsize{10.6}{12}\selectfont\bfseries}
+% Each data rectangle is 132 pt by 132 pt. Tick spacing is 132/20
+% horizontally and 132/25 vertically, preserving both original scales.
+\newcommand{\qpanel}[4]{%
+  \begin{scope}[shift={(#1,0)}]
+    \node[font=\titlefont,inner sep=0] at (66,144) {#4};
+    \node[anchor=south west,inner sep=0,outer sep=0] at (0,0)
+      {\includegraphics[clip,trim={#2bp 183bp #3bp 320.5bp},width=132pt,height=132pt]{../results/original_QQplot.png}};
+    \draw[axis,line width=.6pt] (0,132)--(0,0)--(132,0);
+    \foreach \t in {0,5,10,15,20} {
+      \draw[axis,line width=.58pt] ({6.6*\t},0) -- ++(0,-2.7)
+        node[below,inner sep=2pt,font=\tickfont,text=ink]{\t};}
+    \foreach \t in {0,5,10,15,20,25} {
+      \draw[axis,line width=.58pt] (0,{5.28*\t}) -- ++(-2.7,0);
+      \ifnum#1=0\relax
+         \node[left,inner sep=2pt,font=\tickfont] at (-2.7,{5.28*\t}) {\t};
+      \fi}
+  \end{scope}
+}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,text=ink,font=\axisfont]
+  \qpanel{0}{141}{1762}{Homogeneous}
+  \qpanel{147}{1007}{896}{Inhomogeneous ($\boldsymbol{x}^{\mathbf{2}}$)}
+  \qpanel{294}{1873}{30}{Inhomogeneous (holes)}
+  \node[rotate=90,inner sep=0] at (-25,66) {Permutation quantiles of $Q$};
+  \node[inner sep=0] at (213,-27) {Theoretical $\chi^2_5$ quantiles};
+\end{tikzpicture}
+\end{document}
