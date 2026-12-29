@@ -1,0 +1,8 @@
+"method","type_I_error_pct","power_pct"
+"Multi-KAMP, Q",6.2,72.7
+"Multi-KAMP, log(1+Q)",5.3,87.6
+"KAMP-CCT",5.5,87.3
+"SPOT",5.1,83.1
+"KAMP (r=0.05)",6.3,88.7
+"KAMP (r=0.15)",5.5,81.2
+"KAMP (r=0.25)",5.6,49.1
