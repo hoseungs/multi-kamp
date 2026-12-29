@@ -101,12 +101,16 @@ scores$log1pQ <- log1p(scores$Q)
 
 # Figure 6B and Table S4
 L_names <- paste0("L", omnibus_radii)
-sc <- c("Q", "log1pQ", paste0("D", omnibus_radii), L_names)
+D_names <- paste0("D", omnibus_radii)
+sc <- c("Q", "log1pQ", D_names, L_names)
 res <- do.call(rbind, lapply(scores[sc], estimate, clinical = dat$clinical))
 keep <- colMeans(scores[L_names] > 0) >= 0.20
 if (!any(keep)) stop("No eligible radius for SPOT.")
+kamp_cct <- kamp_cct_pvalue(res[D_names,"p_value"])
 spot <- kamp_cct_pvalue(res[L_names[keep],"p_value"])
 tests <- rbind(data.frame(method = rownames(res), res, row.names = NULL),
+               data.frame(method = "KAMP-CCT", n = 103, deaths = 67, HR = NA_real_,
+                          lower95 = NA_real_, upper95 = NA_real_, p_value = kamp_cct),
                data.frame(method = "SPOT", n = 103, deaths = 67, HR = NA_real_,
                           lower95 = NA_real_, upper95 = NA_real_, p_value = spot))
 
@@ -120,4 +124,4 @@ curves <- rbind(pointwise("single", "Single-KAMP"), pointwise("ordinary", "K"))
 dir.create("output", showWarnings = FALSE)
 write.csv(curves, "output/HGSOC_pvalues.csv", row.names = FALSE, na = "")
 write.csv(tests, "output/HGSOC_Cox_results.csv", row.names = FALSE)
-print(tests[tests$method %in% c("Q", "log1pQ", "SPOT"), ], row.names = FALSE)
+print(tests[tests$method %in% c("Q", "log1pQ", "KAMP-CCT", "SPOT"), ], row.names = FALSE)
