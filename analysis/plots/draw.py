@@ -172,47 +172,29 @@ def survival(results, out):
         borderaxespad=0,
         handlelength=2.2,
     )
-    b.tick_params(axis="x", length=0, pad=6, labelsize=9)
-    for j, key in enumerate(["Q", "log1pQ", "SPOT"]):
+    # Keep panel A at the same size and position as in the original figure.
+    # Use a little of the inter-panel space for the fourth label in B.
+    pos = b.get_position()
+    b.set_position([0.656, pos.y0, pos.x1 - 0.656, pos.height])
+    b.tick_params(axis="x", length=0, pad=5.5, labelsize=8.6)
+    xs = [0.125, 0.347, 0.662, 0.905]
+    keys = ["Q", "log1pQ", "KAMP-CCT", "SPOT"]
+    for j, (x, key) in enumerate(zip(xs, keys)):
         y = tests[key]
-        b.plot(
-            j,
-            y,
-            marker=["o", "o", "s"][j],
-            markeredgecolor=navy,
-            markerfacecolor=["white", navy, navy][j],
-            mew=1.2,
-            ms=5.8,
-            zorder=4,
-        )
-        b.text(
-            j,
-            y + [0.015, 0.018, 0.053][j],
-            f"{y:.4f}" if j != 2 else f"{y:.5f}",
-            ha="center",
-            va="bottom",
-            fontsize=8.6,
-            color=navy,
-            zorder=5,
-        )
-    b.set(xlim=(-0.56, 2.56), xticks=[0, 1, 2], xticklabels=["$Q$", "$\\log(1+Q)$", "SPOT"])
-    b.plot(
-        [-0.36, 1.36],
-        [-0.148, -0.148],
-        lw=0.7,
-        color="#788996",
-        transform=b.get_xaxis_transform(),
-        clip_on=False,
-    )
-    b.text(
-        0.50,
-        -0.201,
-        "Multi-KAMP",
-        horizontalalignment="center",
-        va="center",
-        fontsize=9.1,
-        transform=b.get_xaxis_transform(),
-    )
+        b.plot(x, y, marker=["o", "o", "s", "s"][j], markeredgecolor=navy,
+               markerfacecolor=["white", navy, "white", navy][j],
+               mew=1.1, ms=5.5, zorder=4)
+        b.text(x, y + [0.018, 0.018, 0.018, 0.055][j],
+               f"{y:.4f}" if j != 3 else f"{y:.5f}",
+               ha="center", va="bottom", fontsize=8.6, color=navy, zorder=5)
+    b.set(xlim=(0, 1), xticks=xs,
+          xticklabels=["$Q$", r"$\log(1+Q)$", "KAMP–CCT", "SPOT"])
+    for start, end, caption in [(0.024, 0.48, "Multi-KAMP"),
+                                (0.516, 0.993, "Combined $p$-values")]:
+        b.plot([start, end], [-0.148, -0.148], lw=0.7, color="#788996",
+               transform=b.get_xaxis_transform(), clip_on=False)
+        b.text((start + end) / 2, -0.206, caption, ha="center", va="center",
+               fontsize=8.85, transform=b.get_xaxis_transform())
     fig.savefig(
         out / "survival.pdf",
         metadata={
