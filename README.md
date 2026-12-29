@@ -2,7 +2,7 @@
 
 Sanghun Jung and Hoseung Song
 
-Multi-KAMP tests whether target cells are randomly distributed among the observed cell locations. It combines deviations of Ripley’s K across radii using their joint covariance under random labeling.
+Multi-KAMP tests whether target cells (objects) are randomly distributed among the observed cell locations. It combines deviations of Ripley’s K across radii using their joint covariance under random labeling.
 
 ## Find a result
 
