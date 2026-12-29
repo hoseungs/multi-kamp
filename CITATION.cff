@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying paper when using this code or its results."
+title: "Multi-KAMP: A multiscale test for spatial organization in multiplexed tissue images"
+type: software
+authors:
+  - family-names: Jung
+    given-names: Sanghun
+  - family-names: Song
+    given-names: Hoseung
